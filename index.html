@@ -17,6 +17,8 @@
 </head>
 <body>
 
+<a class="skip-link" href="#top">Skip to content</a>
+
 <div class="grain" aria-hidden="true"></div>
 
 <header class="nav" id="siteNav">
@@ -298,6 +300,16 @@
   } else {
     document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
   }
+
+  // Move keyboard focus to the target when jumping via anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      setTimeout(() => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
+      }, 450);
+    });
+  });
 </script>
 </body>
 </html>

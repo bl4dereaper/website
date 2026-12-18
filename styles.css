@@ -53,6 +53,33 @@ a { color: inherit; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* ---------- accessibility ---------- */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 1000;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.2s;
+}
+.skip-link:focus {
+  transform: none;
+}
+
+a:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
 /* ---------- layout ---------- */
 .wrap {
   max-width: 1120px;
@@ -198,6 +225,7 @@ h3 {
   font-weight: 500;
   color: var(--parchment-dim);
   transition: color 0.2s;
+  padding: 6px 2px;
 }
 .nav-links a:hover { color: var(--parchment); }
 .nav-links a.btn { color: var(--gold-ink); font-weight: 600; }
@@ -522,7 +550,6 @@ h3 {
 .footer-fine {
   font-size: 0.78rem;
   color: var(--muted);
-  opacity: 0.8;
 }
 
 /* ---------- reveal animation ---------- */
