@@ -260,7 +260,7 @@ h3 {
   border-radius: 2px;
   overflow: hidden;
   background: linear-gradient(90deg,
-    #3a1e6e 0%,
+    #2e1a5e 0%,
     #5b3fb8 11%,
     #3d5fd8 24%,
     #2e8fe0 37%,
@@ -354,9 +354,10 @@ h3 {
 }
 .band {
   position: absolute;
-  top: 24px;
-  width: 232px;
-  height: 296px;
+  top: calc(16px + var(--i) * 9px);
+  left: calc(var(--i) * 17px);
+  width: 150px;
+  height: 208px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background:
@@ -384,13 +385,7 @@ h3 {
   padding: 3px 9px;
   font-variant-numeric: tabular-nums;
 }
-.band.b1 { --c: #4c6fe0; left: 0; }
-.band.b2 { --c: #2e9be0; left: 34px; top: 38px; }
-.band.b3 { --c: #37a25a; left: 68px; top: 52px; }
-.band.b4 { --c: #d8b23a; left: 102px; top: 66px; }
-.band.b5 { --c: #d87b2e; left: 136px; top: 80px; }
-.band.b6 { --c: #b33a2e; left: 170px; top: 94px; }
-.band.b7 { --c: #6e2b33; left: 204px; top: 108px; opacity: 0.85; }
+.band.ir { opacity: 0.82; }
 .cube:hover .band { transform: rotate(-7deg) translateX(0); }
 .cube-caption {
   position: absolute;
@@ -564,13 +559,16 @@ h3 {
     padding: 30px 0;
   }
   .cube { height: 360px; }
-  .band { width: 168px; height: 228px; }
-  .band.b2 { left: 26px; top: 34px; }
-  .band.b3 { left: 52px; top: 44px; }
-  .band.b4 { left: 78px; top: 54px; }
-  .band.b5 { left: 104px; top: 64px; }
-  .band.b6 { left: 130px; top: 74px; }
-  .band.b7 { left: 156px; top: 84px; }
+  .band {
+    width: 92px;
+    height: 132px;
+    top: calc(18px + var(--i) * 5px);
+    left: calc(var(--i) * 9px);
+    border-radius: 7px;
+  }
+  .band span { font-size: 0.58rem; padding: 2px 6px; left: 8px; bottom: 8px; }
+  .spectral-ticks span:nth-child(even) { display: none; }
+  .spectral-ticks { font-size: 0.6rem; }
   .footer-links { flex-wrap: wrap; gap: 16px; }
 }
 
